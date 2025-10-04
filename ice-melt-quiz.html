@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ozone Layer Quiz</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: #000000;
+            font-family: Arial, sans-serif;
+            background-image: url('https://images.unsplash.com/photo-1446776877081-d282a0f896e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+            margin-top: 50px;
+            color: white;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .quiz-title {
+            font-size: 36px;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        .quiz-subtitle {
+            font-size: 18px;
+            color: #cccccc;
+            margin-top: 10px;
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .question-text {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #ffffff;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        .answer-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .answer-option {
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 18px;
+            color: #ffffff;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        .answer-option:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+        
+        .answer-option.selected {
+            background: rgba(100, 200, 255, 0.3);
+            border-color: #64c8ff;
+            box-shadow: 0 0 20px rgba(100, 200, 255, 0.5);
+        }
+        
+        /*.answer-option.selected {
+            background: rgba(255, 100, 100, 0.3);
+            border-color: #ff6464;
+            box-shadow: 0 0 20px rgba(255, 100, 100, 0.5);
+        }*/
+
+        .answer-option.correct {
+            background: rgba(100, 255, 100, 0.3);
+            border-color: #64ff64;
+        }
+
+        .answer-option.incorrect {
+            background: rgba(255, 100, 100, 0.3);
+            border-color: #ff6464;
+        }
+
+        .quiz-controls {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .control-button {
+            padding: 15px 30px;
+            margin: 0 10px;
+            font-size: 18px;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid #ffffff;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        .control-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .control-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 24px;
+            margin: 20px 0;
+            color: #ffffff;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6464, #ffffff);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(255, 100, 100, 0.5);
+        }
+
+        #backButton {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid #ffffff;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        #backButton:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .results-container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            color: white;
+            display: none;
+        }
+
+        .results-title {
+            font-size: 42px;
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.9);
+        }
+
+        .results-message {
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: #cccccc;
+        }
+
+        .restart-button {
+            padding: 15px 30px;
+            font-size: 20px;
+            color: #ffffff;
+            background: rgba(255, 100, 100, 0.3);
+            border: 2px solid #ff6464;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        .restart-button:hover {
+            background: rgba(255, 100, 100, 0.5);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 100, 100, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <button id="backButton" onclick="window.location.href='index.html'"> Back to Home</button>
+
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <h1 class="quiz-title">Melting Ice Quiz</h1>
+            <p class="quiz-subtitle">Test your knowledge about the melting of Earth's ice and its consequences!</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+
+        <div id="quizContent">
+            <div class="question-container" id="questionContainer">
+                <div class="question-text" id="questionText">Loading question...</div>
+                <div class="answer-options" id="answerOptions"></div>
+            </div>
+
+            <div class="score-display">
+                Score: <span id="score">0</span> / <span id="total">10</span>
+            </div>
+
+            <div class="quiz-controls">
+                <button class="control-button" id="submitButton" onclick="submitAnswer()">Submit Answer</button>
+                <button class="control-button" id="nextButton" onclick="nextQuestion()" disabled>Next Question</button>
+            </div>
+        </div>
+
+        <div class="results-container" id="resultsContainer">
+            <h2 class="results-title">Quiz Complete!</h2>
+            <p class="results-message" id="resultsMessage"></p>
+            <button class="restart-button" onclick="restartQuiz()">Try Again</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "What is the main cause of the accelerated melting of polar ice caps and glaciers?",
+                options: ["Increased volcanic activity", "The enhanced greenhouse effect", "Changes in the Earth's orbit", "Natural climate cycles"],
+                correct: 1
+            },
+            {
+                question: "The melting of sea ice in the Arctic contributes directly to sea level rise.",
+                options: ["True", "False"],
+                correct: 1
+            },
+            {
+                question: "What is the primary reason the melting of Greenland's and Antarctica's ice sheets is a major concern?",
+                options: ["It cools the ocean water", "It releases ancient bacteria", "It contributes significantly to global sea level rise", "It makes the ice lighter"],
+                correct: 2
+            },
+            {
+                question: "What is the 'albedo effect' and how is it impacted by melting ice?",
+                options: ["The absorption of sunlight; melting ice increases it", "The reflection of sunlight; melting ice increases it", "The absorption of sunlight; melting ice decreases it", "The reflection of sunlight; melting ice decreases it"],
+                correct: 3
+            },
+            {
+                question: "Which of the following is a direct impact of melting glaciers on human populations?",
+                options: ["Increased fresh water supply for agriculture", "Loss of seasonal freshwater sources for drinking and farming", "More opportunities for winter sports", "A decrease in flooding"],
+                correct: 1
+            },
+            {
+                question: "Why is the melting of permafrost a concern?",
+                options: ["It makes the ground less stable", "It releases large amounts of methane and carbon dioxide", "It creates new lakes", "It has no impact on the climate"],
+                correct: 1
+            },
+            {
+                question: "The vast majority of the world's glaciers are...",
+                options: ["Growing larger", "Staying the same size", "Melting at a slow rate", "Shrinking at an accelerated rate"],
+                correct: 3
+            },
+            {
+                question: "Melting ice can disrupt ocean currents, such as the Atlantic Meridional Overturning Circulation (AMOC), by...",
+                options: ["Making the water saltier", "Making the water warmer and less dense", "Making the water colder and less salty, slowing circulation", "Creating new currents"],
+                correct: 2
+            },
+            {
+                question: "What is a 'calving' event in a glacier?",
+                options: ["The birth of a new glacier", "The process of a glacier growing", "The breaking off of a large chunk of ice from a glacier's edge", "The movement of a glacier over land"],
+                correct: 2
+            },
+            {
+                question: "The melting of polar ice poses a threat to which animal's habitat?",
+                options: ["Penguins in Antarctica", "Polar bears in the Arctic", "Both penguins and polar bears", "Neither penguins nor polar bears"],
+                correct: 1
+            }
+        ];
+        
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedAnswer = null;
+        let answered = false;
+
+        function loadQuestion() {
+            const question = quizData[currentQuestion];
+            document.getElementById('questionText').textContent = question.question;
+
+            const optionsContainer = document.getElementById('answerOptions');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'answer-option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            updateProgress();
+            document.getElementById('score').textContent = score;
+            document.getElementById('total').textContent = quizData.length;
+
+            document.getElementById('nextButton').disabled = true;
+            document.getElementById('submitButton').disabled = false;
+            answered = false;
+            selectedAnswer = null;
+        }
+
+        function selectAnswer(index) {
+            if (answered) return;
+
+            const options = document.querySelectorAll('.answer-option');
+            options.forEach((option, i) => {
+                option.classList.remove('selected');
+                if (i === index) {
+                    option.classList.add('selected');
+                }
+            });
+            selectedAnswer = index;
+        }
+
+        function submitAnswer() {
+            if (selectedAnswer === null) {
+                alert('Please select an answer!');
+                return;
+            }
+
+            answered = true;
+            const question = quizData[currentQuestion];
+            const options = document.querySelectorAll('.answer-option');
+
+            options.forEach((option, index) => {
+                option.onclick = null; // Disable clicking
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                } else if (index === selectedAnswer && index !== question.correct) {
+                    option.classList.add('incorrect');
+                }
+            });
+
+            if (selectedAnswer === question.correct) {
+                score++;
+                document.getElementById('score').textContent = score;
+            }
+
+            document.getElementById('submitButton').disabled = true;
+            document.getElementById('nextButton').disabled = false;
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion >= quizData.length) {
+                showResults();
+            } else {
+                loadQuestion();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion) / quizData.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function showResults() {
+            document.getElementById('quizContent').style.display = 'none';
+            document.getElementById('resultsContainer').style.display = 'block';
+
+            const percentage = Math.round((score / quizData.length) * 100);
+            let message = '';
+
+            if (percentage >= 90) {
+                message = `Excellent! You scored ${score}/${quizData.length}. You're an expert on melting ice!`;
+            } else if (percentage >= 70) {
+                message = `Good job! You scored ${score}/${quizData.length}. You know quite a bit about the issue!`;
+            } else if (percentage >= 50) {
+                message = `Nice effort! You scored ${score}/${quizData.length}. Keep learning about the melting poles!`;
+            } else {
+                message = `Keep learning! You scored ${score}/${quizData.length}. Melting ice is a serious global threat!`;
+            }
+
+            document.getElementById('resultsMessage').textContent = message;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            selectedAnswer = null;
+            answered = false;
+            document.getElementById('quizContent').style.display = 'block';
+            document.getElementById('resultsContainer').style.display = 'none';
+            loadQuestion();
+        }
+
+        // Initialize quiz
+        loadQuestion();
+    </script>
+</body>
+</html>

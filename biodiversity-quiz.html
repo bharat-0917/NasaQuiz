@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ozone Layer Quiz</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: #000000;
+            font-family: Arial, sans-serif;
+            background-image: url('https://images.unsplash.com/photo-1446776877081-d282a0f896e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+            margin-top: 50px;
+            color: white;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .quiz-title {
+            font-size: 36px;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        .quiz-subtitle {
+            font-size: 18px;
+            color: #cccccc;
+            margin-top: 10px;
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .question-text {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #ffffff;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        .answer-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .answer-option {
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 18px;
+            color: #ffffff;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        .answer-option:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+        
+        .answer-option.selected {
+            background: rgba(100, 200, 255, 0.3);
+            border-color: #64c8ff;
+            box-shadow: 0 0 20px rgba(100, 200, 255, 0.5);
+        }
+        
+        /*.answer-option.selected {
+            background: rgba(255, 100, 100, 0.3);
+            border-color: #ff6464;
+            box-shadow: 0 0 20px rgba(255, 100, 100, 0.5);
+        }*/
+
+        .answer-option.correct {
+            background: rgba(100, 255, 100, 0.3);
+            border-color: #64ff64;
+        }
+
+        .answer-option.incorrect {
+            background: rgba(255, 100, 100, 0.3);
+            border-color: #ff6464;
+        }
+
+        .quiz-controls {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .control-button {
+            padding: 15px 30px;
+            margin: 0 10px;
+            font-size: 18px;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid #ffffff;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        .control-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .control-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 24px;
+            margin: 20px 0;
+            color: #ffffff;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6464, #ffffff);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(255, 100, 100, 0.5);
+        }
+
+        #backButton {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid #ffffff;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        #backButton:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .results-container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            color: white;
+            display: none;
+        }
+
+        .results-title {
+            font-size: 42px;
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.9);
+        }
+
+        .results-message {
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: #cccccc;
+        }
+
+        .restart-button {
+            padding: 15px 30px;
+            font-size: 20px;
+            color: #ffffff;
+            background: rgba(255, 100, 100, 0.3);
+            border: 2px solid #ff6464;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        .restart-button:hover {
+            background: rgba(255, 100, 100, 0.5);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 100, 100, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <button id="backButton" onclick="window.location.href='index.html'"> Back to Home</button>
+
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <h1 class="quiz-title">Loss of Biodiversity Quiz</h1>
+            <p class="quiz-subtitle">Test your knowledge about the variety of life on Earth!</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+
+        <div id="quizContent">
+            <div class="question-container" id="questionContainer">
+                <div class="question-text" id="questionText">Loading question...</div>
+                <div class="answer-options" id="answerOptions"></div>
+            </div>
+
+            <div class="score-display">
+                Score: <span id="score">0</span> / <span id="total">10</span>
+            </div>
+
+            <div class="quiz-controls">
+                <button class="control-button" id="submitButton" onclick="submitAnswer()">Submit Answer</button>
+                <button class="control-button" id="nextButton" onclick="nextQuestion()" disabled>Next Question</button>
+            </div>
+        </div>
+
+        <div class="results-container" id="resultsContainer">
+            <h2 class="results-title">Quiz Complete!</h2>
+            <p class="results-message" id="resultsMessage"></p>
+            <button class="restart-button" onclick="restartQuiz()">Try Again</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "What does 'biodiversity' mean?",
+                options: ["The number of species in a specific area", "The total number of animals on Earth", "The variety of all living organisms on Earth and their ecosystems", "The study of plants and animals"],
+                correct: 2
+            },
+            {
+                question: "Which of the following is a major cause of biodiversity loss?",
+                options: ["Sustainable farming practices", "Pollution and habitat loss", "Conservation efforts", "Reforestation"],
+                correct: 1
+            },
+            {
+                question: "What is an 'endangered species'?",
+                options: ["A species that has already become extinct", "A species that has a very large population", "A species at risk of extinction in the near future", "A species found only in one region"],
+                correct: 2
+            },
+            {
+                question: "Why is biodiversity important for ecosystems?",
+                options: ["It makes the ecosystem less stable and resilient", "It ensures all species are identical", "It increases an ecosystem's ability to resist change and recover from disturbances", "It has no effect on ecosystem health"],
+                correct: 2
+            },
+            {
+                question: "The introduction of a non-native species to an ecosystem can lead to biodiversity loss. This is known as...",
+                options: ["Reforestation", "Habitat destruction", "Invasive species", "Climate change"],
+                correct: 2
+            },
+            {
+                question: "How does climate change contribute to the loss of biodiversity?",
+                options: ["It makes all habitats more habitable", "It causes species to migrate and adapt easily", "It alters habitats and weather patterns, making them unsuitable for many species", "It has no effect on ecosystems"],
+                correct: 2
+            },
+            {
+                question: "What is an 'extinction event'?",
+                options: ["A single species going extinct", "A slow and gradual loss of biodiversity", "A rapid and widespread decrease in the amount of life on Earth", "The creation of a new species"],
+                correct: 2
+            },
+            {
+                question: "What is 'genetic diversity'?",
+                options: ["The diversity of different species in an area", "The diversity of ecosystems in an area", "The variety of genes within a species", "The diversity of genes between different species"],
+                correct: 2
+            },
+            {
+                question: "Which of the following is a direct benefit of biodiversity to humans?",
+                options: ["Loss of genetic resources for medicines and food crops", "A decrease in ecosystem services like clean water and air", "A stable food supply and source of new medicines", "Increased vulnerability to disease"],
+                correct: 2
+            },
+            {
+                question: "Conservation efforts aim to...",
+                options: ["Destroy ecosystems to create new ones", "Introduce invasive species", "Protect and restore biodiversity", "Accelerate the extinction of species"],
+                correct: 2
+            }
+        ];
+        
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedAnswer = null;
+        let answered = false;
+
+        function loadQuestion() {
+            const question = quizData[currentQuestion];
+            document.getElementById('questionText').textContent = question.question;
+
+            const optionsContainer = document.getElementById('answerOptions');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'answer-option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            updateProgress();
+            document.getElementById('score').textContent = score;
+            document.getElementById('total').textContent = quizData.length;
+
+            document.getElementById('nextButton').disabled = true;
+            document.getElementById('submitButton').disabled = false;
+            answered = false;
+            selectedAnswer = null;
+        }
+
+        function selectAnswer(index) {
+            if (answered) return;
+
+            const options = document.querySelectorAll('.answer-option');
+            options.forEach((option, i) => {
+                option.classList.remove('selected');
+                if (i === index) {
+                    option.classList.add('selected');
+                }
+            });
+            selectedAnswer = index;
+        }
+
+        function submitAnswer() {
+            if (selectedAnswer === null) {
+                alert('Please select an answer!');
+                return;
+            }
+
+            answered = true;
+            const question = quizData[currentQuestion];
+            const options = document.querySelectorAll('.answer-option');
+
+            options.forEach((option, index) => {
+                option.onclick = null; // Disable clicking
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                } else if (index === selectedAnswer && index !== question.correct) {
+                    option.classList.add('incorrect');
+                }
+            });
+
+            if (selectedAnswer === question.correct) {
+                score++;
+                document.getElementById('score').textContent = score;
+            }
+
+            document.getElementById('submitButton').disabled = true;
+            document.getElementById('nextButton').disabled = false;
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion >= quizData.length) {
+                showResults();
+            } else {
+                loadQuestion();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion) / quizData.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function showResults() {
+            document.getElementById('quizContent').style.display = 'none';
+            document.getElementById('resultsContainer').style.display = 'block';
+
+            const percentage = Math.round((score / quizData.length) * 100);
+            let message = '';
+
+            if (percentage >= 90) {
+                message = `Excellent! You scored ${score}/${quizData.length}. You're a biodiversity expert!`;
+            } else if (percentage >= 70) {
+                message = `Good job! You scored ${score}/${quizData.length}. You know quite a bit about the variety of life!`;
+            } else if (percentage >= 50) {
+                message = `Nice effort! You scored ${score}/${quizData.length}. Keep learning about our planet's species!`;
+            } else {
+                message = `Keep learning! You scored ${score}/${quizData.length}. Biodiversity is crucial for a healthy planet!`;
+            }
+
+            document.getElementById('resultsMessage').textContent = message;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            selectedAnswer = null;
+            answered = false;
+            document.getElementById('quizContent').style.display = 'block';
+            document.getElementById('resultsContainer').style.display = 'none';
+            loadQuestion();
+        }
+
+        // Initialize quiz
+        loadQuestion();
+    </script>
+</body>
+</html>
